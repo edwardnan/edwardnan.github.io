@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f1e9" />
+  <meta name="description" content="Haonan Nan is a Ph.D. candidate researching Responsible AI, Platform Governance, and Computational Social Science." />
+  <title>Haonan Nan — Responsible AI</title>
+  <!-- Typography: Apple system UI stack (SF Pro on macOS/iOS), with Georgia for editorial serif accents. -->
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      --paper: #f4f1e9;
+      --paper-soft: #ebe6da;
+      --white: #fbfaf6;
+      --ink: #121212;
+      --ink-soft: #66625c;
+      --line: rgba(18, 18, 18, 0.14);
+      --line-strong: rgba(18, 18, 18, 0.24);
+      --blue: #002FA7;
+      --blue-dark: #002694;
+      --night: #0d1016;
+      --night-soft: #afb5c2;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+      --page: min(1180px, calc(100vw - 56px));
+      --radius: 20px;
+      --shadow: 0 24px 64px rgba(18, 24, 50, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      font-synthesis: none;
+      font-kerning: normal;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    button { background: none; }
+    svg { display: block; max-width: 100%; }
+    ::selection { background: var(--blue); color: white; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 9999;
+      transform: translateY(-180%);
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: white;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 120;
+      opacity: 0;
+      transform: translateY(-108%);
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 300ms cubic-bezier(.2,.8,.2,1), background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .site-header[data-theme="paper"] {
+      background: rgba(244, 241, 233, 0.94);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .site-header[data-theme="dark"] {
+      background: rgba(13, 16, 22, 0.90);
+      color: rgba(255,255,255,0.94);
+      border-color: rgba(255,255,255,0.10);
+    }
+    .site-header[data-theme="blue"] {
+      background: rgba(0, 47, 167, 0.94);
+      color: rgba(255,255,255,0.96);
+      border-color: rgba(255,255,255,0.16);
+    }
+    .header-inner {
+      width: var(--page);
+      min-height: 70px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 26px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.08em;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: var(--blue);
+      transform: translateY(-1px);
+    }
+    .site-header[data-theme="dark"] .brand-mark,
+    .site-header[data-theme="blue"] .brand-mark { color: white; }
+    .brand-text { overflow: hidden; text-overflow: ellipsis; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+    }
+    .nav a,
+    .nav-button,
+    .menu-button { color: inherit; opacity: .60; border: 0; cursor: pointer; }
+    .nav a:hover,
+    .nav a:focus-visible,
+    .nav-button:hover,
+    .nav-button:focus-visible,
+    .menu-button:hover,
+    .menu-button:focus-visible { opacity: 1; }
+    .nav .nav-cv {
+      padding: 8px 13px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      opacity: 1;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .site-header[data-theme="paper"] .nav .nav-cv { border-color: var(--line-strong); }
+    .nav .nav-cv:hover,
+    .nav .nav-cv:focus-visible { background: currentColor; color: var(--paper); }
+    .site-header[data-theme="paper"] .nav .nav-cv:hover,
+    .site-header[data-theme="paper"] .nav .nav-cv:focus-visible { color: white; }
+    .menu-button {
+      display: none;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      padding: 9px 12px;
+      background: transparent;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .mobile-nav { display: none; }
+    .site-header[data-theme="paper"] .mobile-nav {
+      background: rgba(244,241,233,.98);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .site-header[data-theme="dark"] .mobile-nav {
+      background: rgba(13,16,22,.98);
+      color: rgba(255,255,255,.94);
+      border-color: rgba(255,255,255,.10);
+    }
+    .site-header[data-theme="blue"] .mobile-nav {
+      background: rgba(0,47,167,.985);
+      color: rgba(255,255,255,.96);
+      border-color: rgba(255,255,255,.14);
+    }
+
+    main { overflow: clip; }
+    section[id] { scroll-margin-top: 92px; }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      padding: 86px 0 88px;
+      display: grid;
+      align-items: center;
+      --grid-x: 0px;
+      --grid-y: 0px;
+      --mouse-x: 50%;
+      --mouse-y: 42%;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 26px 0 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(0, 47, 167, 0.052) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 47, 167, 0.052) 1px, transparent 1px);
+      background-size: 44px 44px;
+      background-position: var(--grid-x) var(--grid-y), var(--grid-x) var(--grid-y);
+      mask-image: linear-gradient(to bottom, black 0%, rgba(0,0,0,.72) 62%, transparent 100%);
+      transition: background-position 140ms ease-out;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(520px circle at var(--mouse-x) var(--mouse-y), rgba(0,47,167,.055), transparent 62%);
+      transition: background 160ms ease-out;
+      pointer-events: none;
+    }
+    .hero-inner {
+      width: var(--page);
+      margin-inline: auto;
+      max-width: 1120px;
+      position: relative;
+      padding-top: 0;
+      transform: translateY(-1.5vh);
+    }
+    .hero-name-stage {
+      position: relative;
+      width: max-content;
+      max-width: 100%;
+      margin-bottom: 42px;
+      padding-top: 108px;
+    }
+    .hero h1 {
+      margin: 0;
+      white-space: nowrap;
+      font-size: clamp(58px, 8.8vw, 128px);
+      line-height: 0.88;
+      letter-spacing: 0em;
+      font-weight: 700;
+    }
+    .hero h1 .letter { position: relative; display: inline-block; }
+    .moving-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 30px;
+      height: 15px;
+      pointer-events: none;
+      color: var(--blue);
+      opacity: 1;
+      will-change: left, top, opacity;
+      z-index: 3;
+    }
+    .accent-body {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 92%;
+      will-change: transform;
+    }
+    .moving-accent .accent-line {
+      position: absolute;
+      top: 0;
+      left: 22%;
+      width: 56%;
+      height: 2px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+    .moving-accent .accent-dot {
+      position: absolute;
+      top: 40%;
+      width: 21%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .moving-accent .accent-dot.left { left: 25%; }
+    .moving-accent .accent-dot.right { right: 25%; }
+    .moving-accent.emoji .accent-body {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      width: 100%;
+      height: 100%;
+      font-family: var(--sans);
+      font-weight: 800;
+      line-height: .88;
+      letter-spacing: -0.065em;
+      white-space: nowrap;
+      transform-origin: 50% 72%;
+    }
+    .final-mark {
+      display: inline-block;
+      margin-left: .10em;
+      color: var(--blue);
+      opacity: 0;
+      transform: translateY(.015em);
+      vertical-align: baseline;
+      letter-spacing: -0.065em;
+      transition: opacity 90ms linear;
+    }
+    .final-mark.visible {
+      opacity: 1;
+      transform: translateY(.015em);
+    }
+    .hero-thesis {
+      max-width: 770px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(24px, 2.3vw, 34px);
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+    .hero-meta {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+    .hero-meta strong { color: var(--ink); font-weight: 700; }
+
+    .section { padding: clamp(96px, 10vw, 136px) 0; }
+    .section-heading {
+      width: var(--page);
+      margin: 0 auto 54px;
+    }
+    .section-heading h2 {
+      max-width: 900px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(36px, 4.1vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -0.042em;
+      font-weight: 400;
+      text-wrap: balance;
+    }
+    .section-heading p {
+      max-width: 880px;
+      margin: 18px 0 0;
+      color: var(--ink-soft);
+      font-size: clamp(15px, 1.3vw, 17px);
+      line-height: 1.65;
+    }
+
+    .research-program {
+      width: var(--page);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: rgba(255,255,255,.26);
+      box-shadow: var(--shadow);
+    }
+    .research-layer {
+      min-height: 306px;
+      padding: 28px 28px 26px;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--line-strong);
+    }
+    .research-layer:last-child { border-right: 0; }
+    .layer-top {
+      min-height: 72px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .layer-number {
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .layer-figure {
+      width: 102px;
+      height: 72px;
+      flex: 0 0 auto;
+      color: var(--blue);
+    }
+    .layer-figure .ink { stroke: var(--ink); }
+    .layer-figure .blue-stroke { stroke: var(--blue); }
+    .layer-figure .ghost { opacity: .34; }
+    .layer-figure path,
+    .layer-figure circle,
+    .layer-figure rect { vector-effect: non-scaling-stroke; }
+    .research-layer h3 {
+      margin: 16px 0 12px;
+      font-size: clamp(25px, 2.4vw, 32px);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+    }
+    .research-layer p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 14px;
+      line-height: 1.63;
+    }
+    .layer-methods {
+      margin-top: auto;
+      padding-top: 24px;
+      color: var(--ink-soft);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.55;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .program-question {
+      width: var(--page);
+      max-width: 920px;
+      margin: clamp(88px, 8vw, 118px) auto 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(31px, 3vw, 43px);
+      font-weight: 400;
+      line-height: 1.16;
+      letter-spacing: -0.034em;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .program-question em {
+      font-style: italic;
+      font-weight: 400;
+    }
+    .program-question .question-break { display: block; }
+
+    .work-grid {
+      width: var(--page);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .work-card {
+      position: relative;
+      min-height: 338px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.26);
+      transition: transform 190ms ease, background 190ms ease, box-shadow 190ms ease;
+    }
+    .work-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,.56);
+      box-shadow: var(--shadow);
+    }
+    .work-card.featured { grid-column: span 7; }
+    .work-card.secondary { grid-column: span 5; }
+    .work-card.wide { grid-column: span 12; min-height: 300px; }
+    .work-card.blue { background: var(--blue); color: white; border-color: var(--blue); }
+    .work-card.blue:hover { background: var(--blue-dark); }
+    .work-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 18px;
+      color: var(--ink-soft);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .blue .work-meta { color: rgba(255,255,255,.74); }
+    .work-card h3 {
+      max-width: 720px;
+      margin: 56px 0 14px;
+      font-family: var(--serif);
+      font-size: clamp(31px, 3.4vw, 48px);
+      line-height: 1.06;
+      letter-spacing: -0.042em;
+      font-weight: 400;
+    }
+    .work-card.secondary h3 { font-size: clamp(29px, 2.9vw, 39px); }
+    .work-hook {
+      max-width: 720px;
+      margin: 0 0 12px;
+      font-size: 17px;
+      line-height: 1.42;
+      letter-spacing: -0.018em;
+      font-weight: 600;
+    }
+    .work-description {
+      max-width: 736px;
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 14px;
+      line-height: 1.62;
+    }
+    .blue .work-description { color: rgba(255,255,255,.82); }
+    .work-footer {
+      margin-top: 26px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .work-methods {
+      color: var(--ink-soft);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.55;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .blue .work-methods { color: rgba(255,255,255,.74); }
+    .arrow-link {
+      flex: 0 0 auto;
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+    }
+    .arrow-link:hover,
+    .arrow-link:focus-visible { transform: rotate(-8deg); background: var(--ink); color: white; }
+    .blue .arrow-link:hover,
+    .blue .arrow-link:focus-visible { background: white; color: var(--blue); }
+    .arrow-link svg { width: 16px; height: 16px; }
+
+    .working-list {
+      width: var(--page);
+      margin: 28px auto 0;
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 34px;
+    }
+    .working-list h3 {
+      margin: 2px 0 0;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .065em;
+      text-transform: uppercase;
+    }
+    .working-items { display: grid; }
+    .working-item {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto;
+      gap: 24px;
+      align-items: baseline;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+    .working-item:last-child { border-bottom: 1px solid var(--line); }
+    .working-item h4 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(20px, 1.95vw, 27px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+      font-weight: 400;
+    }
+    .working-item span {
+      color: var(--ink-soft);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .experience-section {
+      background: var(--night);
+      color: var(--white);
+    }
+    .experience-shell {
+      width: var(--page);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(270px, .65fr) minmax(0, 1.35fr);
+      gap: clamp(54px, 8vw, 112px);
+      align-items: start;
+    }
+    .experience-sticky {
+      position: sticky;
+      top: 106px;
+      min-height: calc(100svh - 106px);
+      padding: 92px 0 68px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .experience-sticky h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(39px, 4.7vw, 59px);
+      line-height: 1.04;
+      letter-spacing: -.045em;
+      font-weight: 400;
+    }
+    .experience-sticky p {
+      max-width: 420px;
+      margin: 22px 0 0;
+      color: var(--night-soft);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .experience-progress {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+      color: var(--night-soft);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    .progress-track { position: relative; height: 1px; background: rgba(255,255,255,.18); overflow: hidden; }
+    .progress-bar { position: absolute; inset: 0 auto 0 0; width: 25%; background: white; transition: width 280ms ease; }
+    .experience-list { padding: 18vh 0 20vh; }
+    .experience-item {
+      min-height: 60vh;
+      padding: 22px 0 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: .22;
+      transform: translateY(12px);
+      transition: opacity 400ms ease, transform 400ms ease;
+    }
+    .experience-item.active { opacity: 1; transform: translateY(0); }
+    .experience-year {
+      color: #90a6ff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .experience-item h3 {
+      margin: 17px 0 8px;
+      font-size: clamp(31px, 4.2vw, 53px);
+      line-height: 1.04;
+      letter-spacing: -.045em;
+      font-weight: 700;
+    }
+    .experience-role { color: white; font-size: 16px; font-weight: 650; }
+    .experience-item p {
+      max-width: 720px;
+      margin: 20px 0 0;
+      color: var(--night-soft);
+      font-family: var(--serif);
+      font-size: clamp(19px, 2vw, 25px);
+      line-height: 1.45;
+    }
+    .experience-note {
+      margin-top: 18px;
+      color: #777e93;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.6;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+
+    .contact {
+      min-height: 82svh;
+      padding: 112px 24px 88px;
+      display: grid;
+      place-items: center;
+      background: var(--blue);
+      color: white;
+      text-align: center;
+    }
+    .contact-inner { width: min(1120px, 100%); }
+    .contact-kicker {
+      margin: 0 0 24px;
+      color: rgba(255,255,255,.72);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .contact-link {
+      position: relative;
+      display: grid;
+      min-height: 2.7em;
+      place-items: center;
+      overflow: hidden;
+      font-family: var(--serif);
+      font-size: clamp(42px, 6.8vw, 92px);
+      line-height: 1.04;
+      letter-spacing: -.052em;
+    }
+    .contact-link span {
+      grid-area: 1 / 1;
+      transition: transform 440ms cubic-bezier(.2,.8,.2,1), opacity 300ms ease;
+    }
+    .contact-email {
+      transform: translateY(118%);
+      opacity: 0;
+      font-family: var(--serif);
+      font-size: .62em;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+    .contact-link:hover .contact-prompt,
+    .contact-link:focus-visible .contact-prompt { transform: translateY(-118%); opacity: 0; }
+    .contact-link:hover .contact-email,
+    .contact-link:focus-visible .contact-email { transform: translateY(0); opacity: 1; }
+    .contact-links {
+      margin-top: 46px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+    .contact-pill {
+      min-width: 212px;
+      padding: 14px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 999px;
+      color: rgba(255,255,255,.92);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: none;
+      transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+    .contact-pill:hover,
+    .contact-pill:focus-visible {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.09);
+      border-color: rgba(255,255,255,.42);
+    }
+    .contact-pill svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .contact-footnote {
+      margin-top: 44px;
+      color: rgba(255,255,255,.58);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+
+    .reveal { opacity: 1; transform: none; }
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 620ms ease, transform 620ms cubic-bezier(.2,.8,.2,1);
+    }
+    .js .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .contact :focus-visible,
+    .experience-section :focus-visible,
+    .site-header[data-theme="dark"] :focus-visible,
+    .site-header[data-theme="blue"] :focus-visible,
+    .blue :focus-visible { outline-color: white; }
+
+    @media (max-width: 980px) {
+      :root { --page: min(100% - 32px, 900px); }
+      .nav { display: none; }
+      .menu-button { display: inline-flex; }
+      .mobile-nav {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        z-index: 119;
+        padding: 18px 16px 22px;
+        border-bottom: 1px solid;
+      }
+      .mobile-nav.open { display: grid; gap: 5px; }
+      .mobile-nav a,
+      .mobile-nav button {
+        width: 100%;
+        padding: 12px 0;
+        border: 0;
+        border-bottom: 1px solid currentColor;
+        background: transparent;
+        color: inherit;
+        opacity: .82;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .045em;
+        text-transform: uppercase;
+      }
+      .research-program { grid-template-columns: 1fr; }
+      .research-layer { min-height: 270px; border-right: 0; border-bottom: 1px solid var(--line-strong); }
+      .research-layer:last-child { border-bottom: 0; }
+      .work-card.featured,
+      .work-card.secondary,
+      .work-card.wide { grid-column: span 12; min-height: 0; }
+      .working-list { grid-template-columns: 1fr; gap: 12px; }
+      .experience-shell { grid-template-columns: 1fr; }
+      .experience-sticky {
+        position: sticky;
+        top: 70px;
+        z-index: 5;
+        min-height: auto;
+        padding: 32px 0 24px;
+        background: linear-gradient(to bottom, var(--night) 82%, transparent);
+      }
+      .experience-sticky p { display: none; }
+      .experience-progress { margin-top: 22px; }
+      .experience-list { padding: 8vh 0 16vh; }
+      .experience-item { min-height: 54vh; }
+    }
+
+    @media (max-width: 640px) {
+      :root { --page: calc(100% - 32px); }
+      .header-inner { min-height: 64px; }
+      .brand { font-size: 9px; gap: 10px; }
+      .brand-mark { font-size: 17px; }
+      .hero { min-height: 100svh; padding: 62px 0 60px; }
+      .hero-name-stage { padding-top: 88px; margin-bottom: 32px; }
+      .hero h1 { font-size: clamp(40px, 12.8vw, 62px); letter-spacing: 0em; }
+      .hero-thesis { max-width: 100%; font-size: 22px; line-height: 1.28; }
+      .hero-meta { flex-direction: column; gap: 8px; }
+      .section { padding: 84px 0; }
+      .section-heading { margin-bottom: 38px; }
+      .section-heading h2 { font-size: 36px; }
+      .research-layer,
+      .work-card { padding: 22px; }
+      .layer-top { min-height: 66px; }
+      .layer-figure { width: 84px; height: 60px; }
+      .research-layer h3 { margin-top: 14px; font-size: 27px; }
+      .program-question { max-width: 100%; margin-top: 72px; font-size: 31px; line-height: 1.18; }
+      .work-grid { gap: 14px; }
+      .work-card { border-radius: 16px; }
+      .work-meta { display: grid; justify-content: start; gap: 5px; }
+      .work-card h3,
+      .work-card.secondary h3,
+      .work-card.wide h3 { margin: 40px 0 12px; font-size: 26px; line-height: 1.1; }
+      .work-hook { font-size: 14px; line-height: 1.48; }
+      .work-description { font-size: 13px; line-height: 1.64; }
+      .work-footer { margin-top: 22px; align-items: flex-end; }
+      .work-methods { max-width: calc(100% - 54px); }
+      .working-item { grid-template-columns: 1fr; gap: 8px; padding: 16px 0; }
+      .working-item h4 { font-size: 21px; line-height: 1.34; }
+      .experience-item h3 { font-size: 38px; }
+      .experience-item p { font-size: 21px; }
+      .contact { min-height: 88svh; padding: 94px 20px 72px; }
+      .contact-link { min-height: 4.7em; font-size: 42px; }
+      .contact-email { font-size: .46em; overflow-wrap: anywhere; }
+      .contact-links { flex-direction: column; align-items: stretch; }
+      .contact-pill { min-width: 0; width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader" data-theme="paper">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Haonan Nan, back to top">
+        <span class="brand-mark" aria-hidden="true"><span>;</span><span>)</span></span>
+        <span class="brand-text">Haonan Nan</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#program">Research</a>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a class="nav-cv" href="assets/Haonan_Nan_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
+      </nav>
+      <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="#program">Research</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="assets/Haonan_Nan_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" data-header-theme="paper">
+      <div class="hero-inner reveal">
+        <div class="hero-name-stage" id="heroNameStage">
+          <h1 id="heroName" aria-label="Haonan Nan">
+            <span class="letter">H</span><span class="letter">a</span><span class="letter" id="letterO">o</span><span class="letter">n</span><span class="letter" id="letterA">a</span><span class="letter">n</span><span class="letter">&nbsp;</span><span class="letter">N</span><span class="letter">a</span><span class="letter" id="letterN">n</span><span class="final-mark" id="finalMark" aria-hidden="true">;)</span>
+          </h1>
+          <div class="moving-accent" id="movingAccent" aria-hidden="true">
+            <span class="accent-body" id="accentBody">
+              <span class="accent-line"></span>
+              <span class="accent-dot left"></span>
+              <span class="accent-dot right"></span>
+            </span>
+          </div>
+        </div>
+        <p class="hero-thesis">I like following the human side of AI and trying to figure out who is responsible, who gets heard, and what should change.</p>
+        <div class="hero-meta">
+          <span><strong>Ph.D. Candidate</strong> with focus on Responsible AI, Platform Governance and Computational Social Science.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="program" data-header-theme="paper">
+      <div class="section-heading reveal">
+        <h2>Where responsibility goes when AI enters the system.</h2>
+        <p>Where it sits, how interaction redistributes it, and what governance mechanisms can make it actionable.</p>
+      </div>
+
+      <div class="research-program reveal">
+        <article class="research-layer">
+          <div class="layer-top">
+            <span class="layer-number">01 / See the system</span>
+            <svg class="layer-figure" viewBox="0 0 112 78" fill="none" aria-hidden="true">
+              <circle class="blue-stroke" cx="41" cy="35" r="8.8" stroke-width="2"/>
+              <circle class="ink" cx="22" cy="54" r="5.8" stroke-width="1.4"/>
+              <circle class="ink" cx="64" cy="45" r="5.8" stroke-width="1.4"/>
+              <circle class="ink" cx="84" cy="23" r="5.8" stroke-width="1.4"/>
+              <path class="ink" d="M26 50 36 40M47 39l10 4M67 40l12-11" stroke-width="1.45" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>See who carries the responsibility.</h3>
+          <p>Map how users, AI, platforms, service providers, and regulators create, share, and diffuse responsibility.</p>
+          <div class="layer-methods">Ecosystem theory · platform governance · institutional analysis</div>
+        </article>
+
+        <article class="research-layer">
+          <div class="layer-top">
+            <span class="layer-number">02 / Model the interaction</span>
+            <svg class="layer-figure" viewBox="0 0 112 78" fill="none" aria-hidden="true">
+              <path class="ink" d="M9 55c17-2 24-29 42-27 16 2 22 24 52 13" stroke-width="1.55" stroke-linecap="round"/>
+              <path class="blue-stroke" d="M9 39c14-4 23 8 37 7 18-1 28-22 56-19" stroke-width="1.95" stroke-linecap="round"/>
+              <path class="ink" d="M9 65h94" stroke-width="1.2" stroke-linecap="round"/>
+              <circle class="blue-stroke" cx="13" cy="39" r="5.6" stroke-width="1.8"/>
+              <circle class="ink" cx="49" cy="46" r="5.6" stroke-width="1.4"/>
+              <circle class="blue-stroke" cx="98" cy="27" r="5.6" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <h3>Track how interaction shifts it.</h3>
+          <p>Measure behavioral influence, discourse change, and decision processes across people and intelligent systems.</p>
+          <div class="layer-methods">Causal inference · network analysis · machine learning · multi-agent simulation</div>
+        </article>
+
+        <article class="research-layer">
+          <div class="layer-top">
+            <span class="layer-number">03 / Design the governance</span>
+            <svg class="layer-figure" viewBox="0 0 112 78" fill="none" aria-hidden="true">
+              <rect class="ink" x="11" y="18" width="26" height="34" rx="4" stroke-width="1.4"/>
+              <rect class="blue-stroke" x="75" y="18" width="26" height="34" rx="4" stroke-width="1.95"/>
+              <path class="ink" d="M20 28h9M20 36h9M20 44h9" stroke-width="1.3" stroke-linecap="round"/>
+              <path class="blue-stroke" d="M83 28h10M83 36h10M83 44h10" stroke-width="1.4" stroke-linecap="round"/>
+              <path class="ink" d="M37 35h14M61 35h14" stroke-width="1.4" stroke-linecap="round"/>
+              <path class="blue-stroke" d="m51 29 10 6-10 6" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="ink ghost" d="M12 58c13 4 25 4 38 0 15 4 29 4 50 0" stroke-width="1.05" stroke-linecap="round"/>
+              <path class="ink" d="M12 56c13 4 25 4 38 0 15 4 29 4 50 0" stroke-width="1.35" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Design ways to act on it.</h3>
+          <p>Build explainable, collaborative mechanisms that help people understand, contest, and improve decisions.</p>
+          <div class="layer-methods">HCI · experiments · system prototyping · mechanism design</div>
+        </article>
+      </div>
+
+      <div class="program-question reveal">How should responsibility be <em>shared</em>, <em>contested</em>, and made <em>actionable</em><span class="question-break">when humans, platforms, and AI jointly shape an outcome?</span></div>
+    </section>
+
+    <section class="section" id="work" data-header-theme="paper">
+      <div class="section-heading reveal">
+        <h2>From mapping the system to modeling behavior and designing interventions.</h2>
+      </div>
+
+      <div class="work-grid">
+        <article class="work-card featured blue reveal">
+          <div class="work-meta"><span>ResponSight</span><span>CHI 2025 LBW</span></div>
+          <h3>Moderation can do more than block content.</h3>
+          <p class="work-hook">ResponSight turns risk detection into explanation and revision guidance before a video is posted.</p>
+          <p class="work-description">The workflow combines multimodal detection, visible evidence, and adaptive suggestions so moderation becomes a collaboration rather than a one-way verdict.</p>
+          <div class="work-footer">
+            <div class="work-methods">Multimodal detection · explainability · human-AI collaboration</div>
+            <a class="arrow-link" href="https://doi.org/10.1145/3706599.3720230" target="_blank" rel="noopener" aria-label="Open ResponSight publication">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="work-card secondary reveal">
+          <div class="work-meta"><span>BehaviorSim</span><span>ICML 2025 Workshop</span></div>
+          <h3>Social simulation needs more than plausible dialogue.</h3>
+          <p class="work-description">BehaviorSim grounds LLM agents in explicit behavioral decision models, making simulated choices more interpretable and testable.</p>
+          <div class="work-footer">
+            <div class="work-methods">LLM agents · behavioral decision modeling · social simulation</div>
+          </div>
+        </article>
+
+        <article class="work-card wide reveal">
+          <div class="work-meta"><span>Smart Service Social Responsibility</span><span>IEEE Transactions on Engineering Management · 2025</span></div>
+          <h3>Responsibility becomes diffuse when service is produced by an ecosystem.</h3>
+          <p class="work-hook">This review maps that diffusion across actors and connects it to an I–D–G governance framework.</p>
+          <p class="work-description">It integrates technology governance, institutional regulation, and multi-party supervision into one account of how smart-service responsibility is generated and governed.</p>
+          <div class="work-footer">
+            <div class="work-methods">Systematic review · ecosystem governance · theory building</div>
+            <a class="arrow-link" href="https://doi.org/10.1109/TEM.2025.3597053" target="_blank" rel="noopener" aria-label="Open IEEE TEM publication">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="working-list reveal" aria-label="Current working papers">
+        <h3>Working papers</h3>
+        <div class="working-items">
+          <article class="working-item">
+            <h4>Achieving a Balance Between UGC Moderation and User Perception: A Human-AI Collaborative Moderation Solution with Experimental Examination</h4>
+            <span>Working paper</span>
+          </article>
+          <article class="working-item">
+            <h4>“Reading Between the Lines”: A Cognitive Scaffold for Mutual Understanding in Value-Sensitive Communities</h4>
+            <span>Working paper</span>
+          </article>
+          <article class="working-item">
+            <h4>Forecasting Online Discourse Evolution and Regime Shifts with Measure-Valued State Modeling</h4>
+            <span>Working paper</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience-section" id="experience" data-header-theme="dark">
+      <div class="experience-shell">
+        <div class="experience-sticky">
+          <div>
+            <h2>Each project made the next question possible.</h2>
+            <p>Along the way, I learned to lead collaborations, build research systems, and turn broad questions into evidence.</p>
+          </div>
+          <div class="experience-progress" aria-hidden="true">
+            <span id="progressCurrent">01</span>
+            <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+            <span>04</span>
+          </div>
+        </div>
+
+        <div class="experience-list">
+          <article class="experience-item active" data-experience="1">
+            <div class="experience-year">2025 / Principal Investigator</div>
+            <h3>Tencent × NUS CGS</h3>
+            <div class="experience-role">Technology for Good: Driving Social Impact Research Program</div>
+            <p>Leading a responsible UGC research program from governance theory and multimodal prototyping through experimental evaluation.</p>
+            <div class="experience-note">Research leadership · industry-academic collaboration · system-to-evidence pipeline</div>
+          </article>
+
+          <article class="experience-item" data-experience="2">
+            <div class="experience-year">2024–2028 / Researcher</div>
+            <h3>National Natural Science Foundation of China — Major Program</h3>
+            <div class="experience-role">Operations management of service digitalization and intelligentization</div>
+            <p>Modeling interaction patterns in intelligent service systems and building an LLM-based research platform for multi-source analysis.</p>
+            <div class="experience-note">Multi-actor systems · responsible governance · research infrastructure</div>
+          </article>
+
+          <article class="experience-item" data-experience="3">
+            <div class="experience-year">2022–2024 / Researcher</div>
+            <h3>National Natural Science Foundation of China — Special Fund</h3>
+            <div class="experience-role">Railway construction and technological innovation</div>
+            <p>Applied machine learning to multi-source heterogeneous data for complex infrastructure governance and cross-project research synthesis.</p>
+            <div class="experience-note">Machine learning · heterogeneous data · complex project governance</div>
+          </article>
+
+          <article class="experience-item" data-experience="4">
+            <div class="experience-year">2022 / Data Analyst Intern</div>
+            <h3>Shokz — North American Business Department</h3>
+            <div class="experience-role">Market, consumer, and competitor intelligence</div>
+            <p>Turned marketplace, consumer, and distributor data into promotion and product-placement decisions.</p>
+            <div class="experience-note">Commercial analytics · text mining · decision support</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" data-header-theme="blue">
+      <div class="contact-inner reveal">
+        <p class="contact-kicker">academic collaboration · visiting opportunities · research roles</p>
+        <a class="contact-link" href="mailto:nanhaonan@sjtu.edu.cn" aria-label="Email Haonan Nan at nanhaonan@sjtu.edu.cn">
+          <span class="contact-prompt">Let's make AI responsible.</span>
+          <span class="contact-email">nanhaonan@sjtu.edu.cn</span>
+        </a>
+        <div class="contact-links">
+          <a class="contact-pill" href="https://www.instagram.com/edwardnan9?igsh=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener" aria-label="Open Instagram profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4.2"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.2" cy="6.8" r="1"></circle></svg>
+            <span>Instagram / @edwardnan9</span>
+          </a>
+          <a class="contact-pill" href="https://www.linkedin.com/in/edwardnan9" target="_blank" rel="noopener" aria-label="Open LinkedIn profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="3.1"></rect><path d="M8 10.2v5.9M8 7.8h.01M11.4 16.1v-3.4c0-1.3.7-2.1 1.8-2.1 1 0 1.6.7 1.6 2v3.5M14.8 10.9c.5-.6 1.2-.9 2-.9 1.5 0 2.7 1 2.7 3.2v2.9"></path></svg>
+            <span>LinkedIn / edwardnan9</span>
+          </a>
+        </div>
+        <div class="contact-footnote">© <span id="year"></span> Haonan Nan</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const header = document.getElementById('siteHeader');
+    const menuButton = document.getElementById('menuButton');
+    const mobileNav = document.getElementById('mobileNav');
+    const year = document.getElementById('year');
+    const hero = document.getElementById('top');
+    const heroNameStage = document.getElementById('heroNameStage');
+    const heroName = document.getElementById('heroName');
+    const movingAccent = document.getElementById('movingAccent');
+    const accentBody = document.getElementById('accentBody');
+    const finalMark = document.getElementById('finalMark');
+    const letterO = document.getElementById('letterO');
+    const letterA = document.getElementById('letterA');
+    const letterN = document.getElementById('letterN');
+    const themedSections = [...document.querySelectorAll('[data-header-theme]')];
+
+    year.textContent = new Date().getFullYear();
+
+    function updateHeader() {
+      const revealPoint = Math.max(180, hero.offsetHeight * 0.72);
+      const visible = window.scrollY > revealPoint;
+      header.classList.toggle('visible', visible);
+      if (!visible) {
+        header.dataset.theme = 'paper';
+        mobileNav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      }
+      updateHeaderTheme();
+    }
+
+    function updateHeaderTheme() {
+      const probeY = header.classList.contains('visible') ? header.offsetHeight + 18 : 0;
+      let activeTheme = 'paper';
+      for (const section of themedSections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY) {
+          activeTheme = section.dataset.headerTheme || 'paper';
+        }
+      }
+      header.dataset.theme = activeTheme;
+    }
+
+    function setHeroGrid(event) {
+      const rect = hero.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      const shiftX = (x - 0.5) * 12;
+      const shiftY = (y - 0.5) * 10;
+      hero.style.setProperty('--grid-x', `${shiftX}px`);
+      hero.style.setProperty('--grid-y', `${shiftY}px`);
+      hero.style.setProperty('--mouse-x', `${x * 100}%`);
+      hero.style.setProperty('--mouse-y', `${y * 100}%`);
+    }
+
+    hero.addEventListener('mousemove', setHeroGrid);
+    hero.addEventListener('mouseleave', () => {
+      hero.style.setProperty('--grid-x', '0px');
+      hero.style.setProperty('--grid-y', '0px');
+      hero.style.setProperty('--mouse-x', '50%');
+      hero.style.setProperty('--mouse-y', '42%');
+    });
+
+    function wait(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    function setAccentGraphic() {
+      movingAccent.classList.remove('emoji');
+      accentBody.innerHTML = '<span class="accent-line"></span><span class="accent-dot left"></span><span class="accent-dot right"></span>';
+      const oRect = letterO.getBoundingClientRect();
+      const width = Math.max(18, oRect.width * 0.62);
+      movingAccent.style.width = `${width}px`;
+      movingAccent.style.height = `${width * 0.48}px`;
+      accentBody.style.fontSize = '';
+      accentBody.style.lineHeight = '';
+    }
+
+    function setEmojiGraphic() {
+      const finalRect = finalMark.getBoundingClientRect();
+      const nameStyle = getComputedStyle(heroName);
+      movingAccent.classList.add('emoji');
+      accentBody.textContent = ';)';
+      movingAccent.style.width = `${finalRect.width}px`;
+      movingAccent.style.height = `${finalRect.height}px`;
+      accentBody.style.fontSize = nameStyle.fontSize;
+      accentBody.style.lineHeight = nameStyle.lineHeight;
+    }
+
+    function getAttachedCenter(target) {
+      const stageRect = heroNameStage.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      const nameFontSize = parseFloat(getComputedStyle(heroName).fontSize);
+      const accentHeight = movingAccent.getBoundingClientRect().height;
+      const glyphTop = targetRect.top - stageRect.top + nameFontSize * 0.067;
+      return {
+        x: targetRect.left - stageRect.left + targetRect.width / 2,
+        y: glyphTop - accentHeight / 2 + 1
+      };
+    }
+
+    function getFinalCenter() {
+      const stageRect = heroNameStage.getBoundingClientRect();
+      const rect = finalMark.getBoundingClientRect();
+      return {
+        x: rect.left - stageRect.left + rect.width / 2,
+        y: rect.top - stageRect.top + rect.height / 2
+      };
+    }
+
+    function snapAccentToFinalMark() {
+      const stageRect = heroNameStage.getBoundingClientRect();
+      const finalRect = finalMark.getBoundingClientRect();
+      movingAccent.style.left = `${finalRect.left - stageRect.left}px`;
+      movingAccent.style.top = `${finalRect.top - stageRect.top}px`;
+      movingAccent.style.width = `${finalRect.width}px`;
+      movingAccent.style.height = `${finalRect.height}px`;
+      bodyTransform();
+    }
+
+    function setAccentCenter(point) {
+      const rect = movingAccent.getBoundingClientRect();
+      movingAccent.style.left = `${point.x - rect.width / 2}px`;
+      movingAccent.style.top = `${point.y - rect.height / 2}px`;
+    }
+
+    function bodyTransform({ scaleX = 1, scaleY = 1, rotate = 0, translateY = 0 } = {}) {
+      accentBody.style.transform = `translateY(${translateY}px) scale(${scaleX}, ${scaleY}) rotate(${rotate}deg)`;
+    }
+
+    async function anticipate(anchor) {
+      const markMotion = accentBody.animate([
+        { transform: 'translateY(0) scale(1, 1)' },
+        { transform: 'translateY(3px) scale(1.14, .76)', offset: .56 },
+        { transform: 'translateY(-2px) scale(.92, 1.15)' }
+      ], { duration: 165, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' });
+      anchor.animate([
+        { transform: 'translateY(0) scaleY(1)' },
+        { transform: 'translateY(2px) scaleY(.975)', offset: .58 },
+        { transform: 'translateY(0) scaleY(1)' }
+      ], { duration: 185, easing: 'cubic-bezier(.25,.75,.3,1)' });
+      await markMotion.finished.catch(() => {});
+      bodyTransform({ scaleX: .92, scaleY: 1.15, translateY: -2 });
+    }
+
+    function cubicPoint(p0, p1, p2, p3, t) {
+      const inv = 1 - t;
+      return {
+        x: inv * inv * inv * p0.x + 3 * inv * inv * t * p1.x + 3 * inv * t * t * p2.x + t * t * t * p3.x,
+        y: inv * inv * inv * p0.y + 3 * inv * inv * t * p1.y + 3 * inv * t * t * p2.y + t * t * t * p3.y
+      };
+    }
+
+    function cubicDerivative(p0, p1, p2, p3, t) {
+      const inv = 1 - t;
+      return {
+        x: 3 * inv * inv * (p1.x - p0.x) + 6 * inv * t * (p2.x - p1.x) + 3 * t * t * (p3.x - p2.x),
+        y: 3 * inv * inv * (p1.y - p0.y) + 6 * inv * t * (p2.y - p1.y) + 3 * t * t * (p3.y - p2.y)
+      };
+    }
+
+    function fly(from, to, options = {}) {
+      const { duration = 760, height = 66, switchToEmojiAt = null } = options;
+      return new Promise(resolve => {
+        const dx = to.x - from.x;
+        const c1 = { x: from.x + dx * .13, y: from.y - height * .92 };
+        const c2 = { x: from.x + dx * .72, y: to.y - height * 1.08 };
+        const start = performance.now();
+        let switched = false;
+
+        function frame(now) {
+          const t = Math.min((now - start) / duration, 1);
+          const point = cubicPoint(from, c1, c2, to, t);
+          const velocity = cubicDerivative(from, c1, c2, to, t);
+          const speedFactor = Math.min(1, Math.abs(velocity.y) / Math.max(40, height * 1.9));
+          const stretch = .05 + speedFactor * .10;
+          const rotate = Math.max(-8, Math.min(8, Math.atan2(velocity.y, Math.max(1, velocity.x)) * 180 / Math.PI * .12));
+
+          if (switchToEmojiAt !== null && !switched && t >= switchToEmojiAt) {
+            setEmojiGraphic();
+            setAccentCenter(point);
+            switched = true;
+          }
+
+          setAccentCenter(point);
+          bodyTransform({ scaleX: 1 - stretch * .42, scaleY: 1 + stretch, rotate });
+
+          if (t < 1) requestAnimationFrame(frame);
+          else {
+            setAccentCenter(to);
+            bodyTransform();
+            resolve();
+          }
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+
+    async function land(anchor) {
+      const landing = accentBody.animate([
+        { transform: 'translateY(0) scale(.94, 1.10)' },
+        { transform: 'translateY(4px) scale(1.20, .72)', offset: .34 },
+        { transform: 'translateY(-3px) scale(.94, 1.09)', offset: .72 },
+        { transform: 'translateY(0) scale(1, 1)' }
+      ], { duration: 235, easing: 'cubic-bezier(.2,.8,.25,1)', fill: 'forwards' });
+      if (anchor) {
+        anchor.animate([
+          { transform: 'translateY(0) scaleY(1)' },
+          { transform: 'translateY(3px) scaleY(.965)', offset: .32 },
+          { transform: 'translateY(-1px) scaleY(1.01)', offset: .68 },
+          { transform: 'translateY(0) scaleY(1)' }
+        ], { duration: 250, easing: 'cubic-bezier(.2,.75,.25,1)' });
+      }
+      await landing.finished.catch(() => {});
+      bodyTransform();
+    }
+
+    async function jumpBetween(fromAnchor, toAnchor, options = {}) {
+      const from = getAttachedCenter(fromAnchor);
+      setAccentCenter(from);
+      await anticipate(fromAnchor);
+      const to = getAttachedCenter(toAnchor);
+      await fly(from, to, options);
+      await land(toAnchor);
+    }
+
+    let accentSequencePlayed = false;
+    let accentFinished = false;
+    async function runAccentSequence() {
+      if (accentSequencePlayed) return;
+      accentSequencePlayed = true;
+      finalMark.classList.remove('visible');
+      setAccentGraphic();
+      const startPoint = getAttachedCenter(letterO);
+      setAccentCenter(startPoint);
+      bodyTransform();
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        movingAccent.style.opacity = '0';
+        finalMark.classList.add('visible');
+        accentFinished = true;
+        return;
+      }
+
+      await wait(400);
+      await jumpBetween(letterO, letterA, { duration: 700, height: 62 });
+      await wait(80);
+      await jumpBetween(letterA, letterN, { duration: 650, height: 54 });
+      await wait(90);
+
+      const from = getAttachedCenter(letterN);
+      setAccentCenter(from);
+      await anticipate(letterN);
+      const finalCenter = getFinalCenter();
+      await fly(from, finalCenter, { duration: 810, height: 82, switchToEmojiAt: .56 });
+      await land(null);
+
+      snapAccentToFinalMark();
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+      finalMark.classList.add('visible');
+      await movingAccent.animate([
+        { opacity: 1 },
+        { opacity: 0 }
+      ], { duration: 90, easing: 'linear', fill: 'forwards' }).finished.catch(() => {});
+      movingAccent.style.visibility = 'hidden';
+      accentFinished = true;
+    }
+
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    window.addEventListener('resize', () => {
+      updateHeader();
+      if (!accentFinished && accentSequencePlayed) {
+        setAccentGraphic();
+        setAccentCenter(getAttachedCenter(letterO));
+      }
+    });
+    window.addEventListener('load', async () => {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      requestAnimationFrame(() => {
+        setAccentGraphic();
+        setAccentCenter(getAttachedCenter(letterO));
+        setTimeout(runAccentSequence, 220);
+      });
+    });
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.10 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const experienceItems = [...document.querySelectorAll('.experience-item')];
+    const progressBar = document.getElementById('progressBar');
+    const progressCurrent = document.getElementById('progressCurrent');
+
+    const experienceObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        experienceItems.forEach(item => item.classList.remove('active'));
+        entry.target.classList.add('active');
+        const index = Number(entry.target.dataset.experience);
+        progressCurrent.textContent = String(index).padStart(2, '0');
+        progressBar.style.width = `${(index / experienceItems.length) * 100}%`;
+      });
+    }, { rootMargin: '-34% 0px -42% 0px', threshold: 0.01 });
+
+    experienceItems.forEach(item => experienceObserver.observe(item));
+
+  </script>
+</body>
+</html>
